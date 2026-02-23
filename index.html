@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scandic Strategic Customer Journey Framework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+  <style>
+    :root {
+      --bg: #F5F4F2;
+      --surface: #FFFFFF;
+      --brand: #8B1A4A;
+      --accent: #C9326A;
+      --dark: #1A1A2E;
+      --text: #1A1A1A;
+      --text-secondary: #5A5A6A;
+      --text-muted: #9A9AA8;
+      --border: #E4E0E8;
+      --gold: #C9860A;
+      --warning: #E05A2B;
+      --success: #2A7A4B;
+      --radius-card: 12px;
+      --radius-tag: 6px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.07);
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 48px;
+      --space-6: 64px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-2) var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .wordmark {
+      font-weight: 800;
+      color: var(--brand);
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-3);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-links a.active {
+      color: var(--brand);
+      border-color: var(--accent);
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-3) var(--space-6);
+    }
+
+    section { scroll-margin-top: 88px; }
+
+    .hero {
+      padding: var(--space-3) 0 var(--space-5);
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin: 0 0 var(--space-1);
+      color: var(--dark);
+    }
+
+    .hero .subtitle {
+      margin: 0 0 var(--space-3);
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .pull-quote {
+      background: var(--surface);
+      border-left: 4px solid var(--brand);
+      padding: var(--space-3);
+      margin: var(--space-3) 0 var(--space-4);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-card);
+      color: var(--dark);
+      font-size: 16px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .hm-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .hm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hm-pill:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      color: var(--brand);
+      box-shadow: var(--shadow);
+    }
+
+    .hm-pill-num {
+      background: var(--brand);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .section {
+      padding: var(--space-5) 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-4);
+    }
+
+    .section-header h2 {
+      margin: 0 0 var(--space-1);
+      font-size: 24px;
+      color: var(--dark);
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    /* Timeline */
+    .timeline-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: var(--space-3);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    .timeline-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-2);
+      min-width: 760px;
+    }
+
+    .stage-node {
+      flex: 1;
+      position: relative;
+      text-align: center;
+      padding: 0 var(--space-1);
+    }
+
+    .stage-node:not(.is-last)::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      right: -50%;
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+    }
+
+    .stage-node:not(.is-last)::before {
+      content: "";
+      position: absolute;
+      top: 11px;
+      right: -6px;
+      border-left: 6px solid var(--border);
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+    }
+
+    .stage-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: var(--space-1);
+    }
+
+    .stage-label {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--dark);
+    }
+
+    .stage-customer {
+      font-style: italic;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Hero Moment Mapping */
+    .hm-map {
+      margin-top: var(--space-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow-x: auto;
+      background: var(--surface);
+    }
+
+    .hm-map-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(90px, 1fr));
+      border-bottom: 1px solid var(--border);
+      min-width: 760px;
+    }
+
+    .hm-map-row:last-child { border-bottom: none; }
+
+    .hm-map-cell {
+      min-height: 28px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--dark);
+      padding: 4px 6px;
+    }
+
+    .hm-map-cell:last-child { border-right: none; }
+
+    .hm-map-cell.primary {
+      background: var(--gold);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .hm-map-cell.adjacent {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(201,134,10,0.25),
+        rgba(201,134,10,0.25) 6px,
+        rgba(201,134,10,0.12) 6px,
+        rgba(201,134,10,0.12) 12px
+      );
+      color: var(--dark);
+    }
+
+    /* Stage Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .stage-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: var(--space-3);
+      box-shadow: var(--shadow);
+    }
+
+    .stage-card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+    }
+
+    .stage-card-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-card-title .stage-label { font-size: 15px; }
+
+    .complete-when {
+      background: #F2F0F5;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-tag);
+      padding: var(--space-2);
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-bottom: var(--space-2);
+    }
+
+    .success-statement {
+      color: var(--success);
+      font-weight: 700;
+      margin-bottom: var(--space-2);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .success-statement span { line-height: 1.4; }
+
+    .stage-card ul {
+      margin: 0 0 var(--space-2);
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .evidence {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .hm-badges {
+      position: absolute;
+      top: var(--space-2);
+      right: var(--space-2);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hm-badge {
+      border-radius: var(--radius-tag);
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .hm-badge.primary { background: var(--gold); color: #fff; }
+    .hm-badge.adjacent { border: 1px solid var(--gold); color: var(--gold); background: transparent; }
+
+    /* Hero Moments */
+    .hm-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      align-items: center;
+    }
+
+    .hm-card {
+      width: 100%;
+      max-width: 900px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .hm-card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(201,50,106,0.2), var(--shadow);
+    }
+
+    .hm-card-header {
+      background: var(--brand);
+      color: white;
+      padding: var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .hm-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .hm-title .hm-icon { font-size: 24px; }
+
+    .hm-stage-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hm-stage-pill {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      border: 1px solid rgba(255,255,255,0.6);
+      color: white;
+    }
+
+    .hm-stage-pill.primary {
+      background: white;
+      color: var(--brand);
+      border-color: white;
+      font-weight: 700;
+    }
+
+    .hm-feasibility {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: var(--space-2) var(--space-3) 0;
+      padding: 6px 10px;
+      background: rgba(201,134,10,0.15);
+      color: var(--gold);
+      border-radius: var(--radius-tag);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hm-body {
+      padding: var(--space-3);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .hm-body h4 {
+      margin: 0 0 var(--space-1);
+      font-size: 14px;
+      color: var(--dark);
+    }
+
+    .hm-body h5 {
+      margin: var(--space-2) 0 var(--space-1);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+    }
+
+    .hm-body ul, .hm-body ol {
+      margin: 0 0 var(--space-2);
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .hm-body .risk-list li::marker { content: ""; }
+
+    .hm-body .risk-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .hm-body .risk-list li::before {
+      content: "⚠";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--warning);
+    }
+
+    .hm-promise {
+      margin: var(--space-3);
+      border-left: 4px solid var(--gold);
+      padding-left: var(--space-2);
+      color: var(--dark);
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    details.hm-evidence {
+      border-top: 1px solid var(--border);
+      padding: var(--space-2) var(--space-3) var(--space-3);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    details.hm-evidence summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-2);
+    }
+
+    .criteria-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 var(--space-3) var(--space-3);
+    }
+
+    .criteria-chip {
+      background: rgba(42,122,75,0.12);
+      color: var(--success);
+      border-radius: var(--radius-tag);
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Scorecard */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--dark);
+      text-align: left;
+    }
+
+    .accordion-header:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .acc-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 700;
+    }
+
+    .acc-left span { font-size: 15px; }
+
+    .acc-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #F2F0F5;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .pill.gaps { background: rgba(224,90,43,0.12); color: var(--warning); border-color: rgba(224,90,43,0.4); }
+
+    .accordion-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      border-top: 1px solid var(--border);
+    }
+
+    .accordion-panel-inner {
+      padding: var(--space-3);
+    }
+
+    table.score-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .score-table th, .score-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .score-table th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+    }
+
+    .row-lagging { background: rgba(42,122,75,0.08); }
+    .row-operational { background: rgba(30,80,160,0.08); }
+    .row-leading { background: #FFFFFF; }
+    .row-leading-alt { background: #F7F6F8; }
+
+    .measurement-gap {
+      margin-top: var(--space-2);
+      padding: var(--space-2);
+      border-left: 4px solid var(--warning);
+      background: rgba(224,90,43,0.08);
+      color: var(--warning);
+      border-radius: var(--radius-tag);
+      font-size: 13px;
+    }
+
+    /* Gaps */
+    .gap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: var(--space-3);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .gap-number {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brand);
+      margin-bottom: var(--space-1);
+    }
+
+    .gap-title {
+      font-weight: 700;
+      margin-bottom: var(--space-1);
+    }
+
+    .gap-detail {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: var(--space-2);
+    }
+
+    .gap-badge {
+      display: inline-block;
+      background: rgba(224,90,43,0.12);
+      color: var(--warning);
+      border-radius: var(--radius-tag);
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Flash animation */
+    @keyframes flash {
+      0% { box-shadow: 0 0 0 0 rgba(201,50,106,0.5); }
+      60% { box-shadow: 0 0 0 12px rgba(201,50,106,0.15); }
+      100% { box-shadow: 0 0 0 0 rgba(201,50,106,0); }
+    }
+
+    .hm-card.flash { animation: flash 1.4s ease; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hm-body { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-inner { flex-direction: column; align-items: flex-start; }
+      .nav-links { flex-wrap: wrap; }
+      .hero h1 { font-size: 28px; }
+    }
+
+    @media (max-width: 700px) {
+      .hm-card-header { flex-direction: column; align-items: flex-start; }
+      .hm-stage-pills { width: 100%; }
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; }
+      .top-nav { display: none; }
+      .page { padding: 0; max-width: 100%; }
+      .stage-card, .hm-card, .accordion, .gap-card, .timeline-wrap, .hm-map {
+        box-shadow: none;
+      }
+      .hm-pill { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="wordmark">Scandic</div>
+      <div class="nav-links">
+        <a href="#journey">Journey</a>
+        <a href="#hero-moments">Hero Moments</a>
+        <a href="#scorecard">Scorecard</a>
+        <a href="#gaps">Gaps</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="hero">
+      <h1 id="meta-title">Loading…</h1>
+      <p class="subtitle" id="meta-subtitle"></p>
+      <div class="pull-quote" id="where-to-win"></div>
+      <div class="hm-badge-row" id="hero-badges"></div>
+    </section>
+
+    <section id="journey" class="section">
+      <div class="section-header">
+        <h2>Journey Map</h2>
+      </div>
+      <div class="timeline-wrap" id="timeline-rail"></div>
+      <div class="hm-map" id="hm-mapping"></div>
+      <div style="height: var(--space-3);"></div>
+      <div class="grid-2" id="stage-cards"></div>
+    </section>
+
+    <section id="hero-moments" class="section">
+      <div class="section-header">
+        <h2>Where to Win — 5 Hero Moments</h2>
+        <p>These five moments have the highest combined customer salience, business upside, and differentiation potential. Each meets all 5 strategic criteria.</p>
+      </div>
+      <div class="hm-stack" id="hero-moment-cards"></div>
+    </section>
+
+    <section id="scorecard" class="section">
+      <div class="section-header">
+        <h2>Success Scorecard — Metrics per Hero Moment</h2>
+        <p>Leading and lagging indicators per hero moment. Measurement gaps are flagged explicitly.</p>
+      </div>
+      <div class="accordion-list" id="scorecard-accordions"></div>
+    </section>
+
+    <section id="gaps" class="section">
+      <div class="section-header">
+        <h2>Workshop: Open Questions & Gaps</h2>
+        <p>8 questions that must be answered before this framework can be operationalised. Validate these in the workshop.</p>
+      </div>
+      <div class="grid-2" id="gaps-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const safeText = (value) => {
+      if (value === null || value === undefined) return 'TBD';
+      if (typeof value === 'string') {
+        const trimmed = value.trim();
+        return trimmed ? trimmed : 'TBD';
+      }
+      return String(value);
+    };
+
+    const safeArray = (value) => Array.isArray(value) ? value : [];
+
+    const createEl = (tag, className, text) => {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    };
+
+    const stripLeadingEllipsis = (text) => text.replace(/^…\s*/, '');
+
+    const state = { print: { accordions: new Map(), details: new Map() } };
+
+    const openAccordion = (accordion) => {
+      const button = accordion.querySelector('.accordion-header');
+      const panel = accordion.querySelector('.accordion-panel');
+      if (!button || !panel) return;
+      button.setAttribute('aria-expanded', 'true');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    };
+
+    const closeAccordion = (accordion) => {
+      const button = accordion.querySelector('.accordion-header');
+      const panel = accordion.querySelector('.accordion-panel');
+      if (!button || !panel) return;
+      button.setAttribute('aria-expanded', 'false');
+      panel.style.maxHeight = '0px';
+    };
+
+    const toggleAccordion = (accordion) => {
+      const button = accordion.querySelector('.accordion-header');
+      if (!button) return;
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        closeAccordion(accordion);
+      } else {
+        openAccordion(accordion);
+      }
+    };
+
+    const applyNavObserver = () => {
+      const links = Array.from(document.querySelectorAll('.nav-links a'));
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      const linkMap = new Map(links.map(link => [link.getAttribute('href')?.slice(1), link]));
+
+      const setActive = (id) => {
+        links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.1 });
+
+      sections.forEach(section => observer.observe(section));
+    };
+
+    const attachHeroBadgeHandlers = () => {
+      const badges = document.querySelectorAll('.hm-pill[data-hm-id]');
+      badges.forEach(badge => {
+        badge.addEventListener('click', () => {
+          const id = badge.dataset.hmId;
+          const card = document.querySelector(`.hm-card[data-hm-id="${id}"]`);
+          if (!card) return;
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          card.classList.remove('flash');
+          void card.offsetWidth;
+          card.classList.add('flash');
+        });
+      });
+    };
+
+    const attachStageHoverHandlers = () => {
+      const cards = document.querySelectorAll('.stage-card[data-hm-ids]');
+      const clear = () => {
+        document.querySelectorAll('.hm-card.highlight').forEach(card => card.classList.remove('highlight'));
+      };
+
+      cards.forEach(card => {
+        const ids = card.dataset.hmIds ? card.dataset.hmIds.split(',') : [];
+        card.addEventListener('mouseenter', () => {
+          clear();
+          ids.forEach(id => {
+            const hmCard = document.querySelector(`.hm-card[data-hm-id="${id}"]`);
+            if (hmCard) hmCard.classList.add('highlight');
+          });
+        });
+        card.addEventListener('mouseleave', clear);
+      });
+    };
+
+    const attachAccordionHandlers = () => {
+      document.querySelectorAll('.accordion').forEach(accordion => {
+        const button = accordion.querySelector('.accordion-header');
+        if (!button) return;
+        button.addEventListener('click', () => toggleAccordion(accordion));
+      });
+
+      window.addEventListener('resize', () => {
+        document.querySelectorAll('.accordion-header[aria-expanded="true"]').forEach(button => {
+          const panel = button.parentElement?.querySelector('.accordion-panel');
+          if (panel) panel.style.maxHeight = panel.scrollHeight + 'px';
+        });
+      });
+    };
+
+    const attachPrintHandlers = () => {
+      window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('.accordion').forEach(acc => {
+          const button = acc.querySelector('.accordion-header');
+          const expanded = button?.getAttribute('aria-expanded') === 'true';
+          state.print.accordions.set(acc, expanded);
+          openAccordion(acc);
+        });
+        document.querySelectorAll('details').forEach(detail => {
+          state.print.details.set(detail, detail.open);
+          detail.open = true;
+        });
+      });
+
+      window.addEventListener('afterprint', () => {
+        state.print.accordions.forEach((expanded, acc) => {
+          if (expanded) openAccordion(acc); else closeAccordion(acc);
+        });
+        state.print.details.forEach((wasOpen, detail) => {
+          detail.open = wasOpen;
+        });
+        state.print.accordions.clear();
+        state.print.details.clear();
+      });
+    };
+
+    const render = (data) => {
+      const meta = data?.meta || {};
+      const stages = safeArray(data?.stages);
+      const heroMoments = safeArray(data?.hero_moments);
+      const scorecards = safeArray(data?.scorecards);
+      const gaps = safeArray(data?.workshop_gaps);
+
+      const stageById = new Map(stages.map(stage => [stage.id, stage]));
+      const scorecardByHeroId = new Map(scorecards.map(sc => [sc.hero_moment_id, sc]));
+
+      document.getElementById('meta-title').textContent = safeText(meta.title);
+      document.getElementById('meta-subtitle').textContent = safeText(meta.subtitle);
+      document.getElementById('where-to-win').textContent = safeText(meta.where_to_win_theme);
+
+      // Hero moment badges
+      const badgeRow = document.getElementById('hero-badges');
+      heroMoments.forEach(hm => {
+        const badge = createEl('button', 'hm-pill');
+        badge.type = 'button';
+        badge.dataset.hmId = hm.id;
+
+        const num = createEl('span', 'hm-pill-num', `HM${hm.id}`);
+        const icon = createEl('span', 'hm-pill-icon', safeText(hm.icon));
+        const title = createEl('span', 'hm-pill-title', safeText(hm.title));
+        badge.append(num, icon, title);
+        badgeRow.appendChild(badge);
+      });
+
+      // Timeline
+      const timeline = document.getElementById('timeline-rail');
+      const timelineRow = createEl('div', 'timeline-row');
+      stages.forEach((stage, idx) => {
+        const node = createEl('div', 'stage-node');
+        if (idx === stages.length - 1) node.classList.add('is-last');
+        const circle = createEl('div', 'stage-circle', stage.id);
+        const label = createEl('div', 'stage-label', safeText(stage.short_label));
+        const customer = createEl('div', 'stage-customer', safeText(stage.customer_language));
+        node.append(circle, label, customer);
+        timelineRow.appendChild(node);
+      });
+      timeline.appendChild(timelineRow);
+
+      // Hero moment mapping bar
+      const hmMapping = document.getElementById('hm-mapping');
+      const stageIds = stages.map(stage => stage.id);
+      heroMoments.forEach(hm => {
+        const row = createEl('div', 'hm-map-row');
+        stageIds.forEach(stageId => {
+          const cell = createEl('div', 'hm-map-cell');
+          if (hm.primary_stage === stageId) {
+            cell.classList.add('primary');
+            cell.textContent = `HM${hm.id}`;
+          } else if (safeArray(hm.adjacent_stages).includes(stageId)) {
+            cell.classList.add('adjacent');
+          }
+          row.appendChild(cell);
+        });
+        hmMapping.appendChild(row);
+      });
+
+      // Stage cards
+      const stageCards = document.getElementById('stage-cards');
+      stages.forEach(stage => {
+        const card = createEl('article', 'stage-card');
+        card.dataset.stageId = stage.id;
+
+        const primaryHms = heroMoments.filter(hm => hm.primary_stage === stage.id);
+        const adjacentHms = heroMoments.filter(hm => safeArray(hm.adjacent_stages).includes(stage.id));
+        const allHms = [...primaryHms, ...adjacentHms];
+        if (allHms.length) {
+          card.dataset.hmIds = allHms.map(hm => hm.id).join(',');
+        }
+
+        const badgeWrap = createEl('div', 'hm-badges');
+        if (primaryHms.length) {
+          const badge = createEl('span', 'hm-badge primary', `⭐ ${primaryHms.map(hm => `HM${hm.id}`).join(' · ')}`);
+          badgeWrap.appendChild(badge);
+        }
+        if (adjacentHms.length) {
+          const badge = createEl('span', 'hm-badge adjacent', `⭐ ${adjacentHms.map(hm => `HM${hm.id}`).join(' · ')}`);
+          badgeWrap.appendChild(badge);
+        }
+        card.appendChild(badgeWrap);
+
+        const header = createEl('div', 'stage-card-header');
+        const circle = createEl('div', 'stage-circle', stage.id);
+        const titleWrap = createEl('div', 'stage-card-title');
+        const label = createEl('div', 'stage-label', safeText(stage.short_label));
+        const customer = createEl('div', 'stage-customer', safeText(stage.customer_language));
+        titleWrap.append(label, customer);
+        header.append(circle, titleWrap);
+
+        const complete = createEl('div', 'complete-when');
+        const cleanedComplete = stripLeadingEllipsis(safeText(stage.complete_when));
+        complete.textContent = `Complete when… ${cleanedComplete}`;
+
+        const success = createEl('div', 'success-statement');
+        const check = createEl('span', null, '✓');
+        const successText = createEl('span', null, safeText(stage.success_statement));
+        success.append(check, successText);
+
+        const outcomes = createEl('ul');
+        safeArray(stage.key_outcomes).forEach(outcome => {
+          outcomes.appendChild(createEl('li', null, safeText(outcome)));
+        });
+
+        const evidence = createEl('div', 'evidence', safeText(stage.evidence));
+
+        card.append(header, complete, success, outcomes, evidence);
+        stageCards.appendChild(card);
+      });
+
+      // Hero moment cards
+      const hmCards = document.getElementById('hero-moment-cards');
+      const criteriaLabels = [
+        'Customer salience ✓',
+        'Business upside ✓',
+        'Differentiation ✓',
+        'Cross-silo unlock ✓',
+        'Feasibility ✓'
+      ];
+
+      heroMoments.forEach(hm => {
+        const card = createEl('article', 'hm-card');
+        card.dataset.hmId = hm.id;
+
+        const header = createEl('div', 'hm-card-header');
+        const title = createEl('div', 'hm-title');
+        const icon = createEl('span', 'hm-icon', safeText(hm.icon));
+        const titleText = createEl('span', null, `HM${hm.id} — ${safeText(hm.title)}`);
+        title.append(icon, titleText);
+
+        const stagesWrap = createEl('div', 'hm-stage-pills');
+        const primaryStage = stageById.get(hm.primary_stage);
+        const primaryLabel = primaryStage ? primaryStage.short_label : `Stage ${hm.primary_stage}`;
+        const primaryPill = createEl('span', 'hm-stage-pill primary', safeText(primaryLabel));
+        stagesWrap.appendChild(primaryPill);
+        safeArray(hm.adjacent_stages).forEach(stageId => {
+          const stage = stageById.get(stageId);
+          const label = stage ? stage.short_label : `Stage ${stageId}`;
+          const pill = createEl('span', 'hm-stage-pill', safeText(label));
+          stagesWrap.appendChild(pill);
+        });
+
+        header.append(title, stagesWrap);
+        card.appendChild(header);
+
+        const feasibility = createEl('div', 'hm-feasibility', `⚠ ${safeText(hm.feasibility_note)}`);
+        card.appendChild(feasibility);
+
+        const promise = createEl('div', 'hm-promise', safeText(hm.customer_promise));
+        card.appendChild(promise);
+
+        const body = createEl('div', 'hm-body');
+        const leftCol = createEl('div');
+        const rightCol = createEl('div');
+
+        leftCol.appendChild(createEl('h4', null, 'Why it matters'));
+        leftCol.appendChild(createEl('h5', null, 'Customer value'));
+        const customerList = createEl('ul');
+        safeArray(hm.customer_value).forEach(item => customerList.appendChild(createEl('li', null, safeText(item))));
+        leftCol.appendChild(customerList);
+
+        leftCol.appendChild(createEl('h5', null, 'Business value'));
+        const businessList = createEl('ul');
+        safeArray(hm.business_value).forEach(item => businessList.appendChild(createEl('li', null, safeText(item))));
+        leftCol.appendChild(businessList);
+
+        rightCol.appendChild(createEl('h4', null, 'What great looks like'));
+        const greatList = createEl('ol');
+        safeArray(hm.what_great_looks_like).forEach(item => greatList.appendChild(createEl('li', null, safeText(item))));
+        rightCol.appendChild(greatList);
+
+        rightCol.appendChild(createEl('h4', null, 'Key risks'));
+        const riskList = createEl('ul', 'risk-list');
+        safeArray(hm.failure_modes).forEach(item => riskList.appendChild(createEl('li', null, safeText(item))));
+        rightCol.appendChild(riskList);
+
+        body.append(leftCol, rightCol);
+        card.appendChild(body);
+
+        const evidence = createEl('details', 'hm-evidence');
+        const summary = createEl('summary', null, '📎 Supporting evidence');
+        const evidenceList = createEl('ul');
+        safeArray(hm.key_evidence).forEach(item => evidenceList.appendChild(createEl('li', null, safeText(item))));
+        evidence.append(summary, evidenceList);
+        card.appendChild(evidence);
+
+        const criteriaRow = createEl('div', 'criteria-row');
+        criteriaLabels.forEach(label => criteriaRow.appendChild(createEl('div', 'criteria-chip', label)));
+        card.appendChild(criteriaRow);
+
+        hmCards.appendChild(card);
+      });
+
+      // Scorecard accordions
+      const accordionList = document.getElementById('scorecard-accordions');
+      heroMoments.forEach(hm => {
+        const scorecard = scorecardByHeroId.get(hm.id) || {};
+        const metrics = safeArray(scorecard.metrics);
+        const measurementGaps = scorecard.measurement_gaps;
+
+        const accordion = createEl('div', 'accordion');
+        const header = createEl('button', 'accordion-header');
+        header.type = 'button';
+        header.id = `accordion-hm-${hm.id}`;
+        header.setAttribute('aria-expanded', 'false');
+        const panelId = `panel-hm-${hm.id}`;
+        header.setAttribute('aria-controls', panelId);
+
+        const left = createEl('div', 'acc-left');
+        const icon = createEl('span', null, safeText(hm.icon));
+        const title = createEl('span', null, safeText(hm.title));
+        const primaryStage = stageById.get(hm.primary_stage);
+        const stageLabel = primaryStage ? primaryStage.short_label : `Stage ${hm.primary_stage}`;
+        const stagePill = createEl('span', 'pill', safeText(stageLabel));
+        left.append(icon, title, stagePill);
+
+        const right = createEl('div', 'acc-right');
+        right.appendChild(createEl('span', 'pill', `${metrics.length} metrics`));
+        if (measurementGaps !== null && measurementGaps !== undefined) {
+          right.appendChild(createEl('span', 'pill gaps', '⚠ gaps'));
+        }
+
+        header.append(left, right);
+
+        const panel = createEl('div', 'accordion-panel');
+        panel.id = panelId;
+        panel.setAttribute('role', 'region');
+        panel.setAttribute('aria-labelledby', header.id);
+
+        const panelInner = createEl('div', 'accordion-panel-inner');
+        const table = createEl('table', 'score-table');
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        ['Metric type', 'Metric description', 'Data source', 'Cadence', 'Owner'].forEach(text => {
+          headRow.appendChild(createEl('th', null, text));
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        let leadingIndex = 0;
+        metrics.forEach(metric => {
+          const row = document.createElement('tr');
+          if (metric.type === 'Lagging outcome') {
+            row.classList.add('row-lagging');
+          } else if (metric.type === 'Operational health') {
+            row.classList.add('row-operational');
+          } else if (String(metric.type || '').startsWith('Leading indicator')) {
+            row.classList.add(leadingIndex % 2 === 0 ? 'row-leading' : 'row-leading-alt');
+            leadingIndex += 1;
+          }
+          [
+            metric.type,
+            metric.metric,
+            metric.source,
+            metric.cadence,
+            metric.owner
+          ].forEach(value => row.appendChild(createEl('td', null, safeText(value))));
+          tbody.appendChild(row);
+        });
+        table.appendChild(tbody);
+
+        panelInner.appendChild(table);
+        const gapText = safeText(measurementGaps);
+        const gapBox = createEl('div', 'measurement-gap', gapText);
+        panelInner.appendChild(gapBox);
+
+        panel.appendChild(panelInner);
+        accordion.append(header, panel);
+        accordionList.appendChild(accordion);
+      });
+
+      // Gaps
+      const gapsGrid = document.getElementById('gaps-grid');
+      gaps.forEach(gap => {
+        const card = createEl('div', 'gap-card');
+        card.appendChild(createEl('div', 'gap-number', gap.id));
+        card.appendChild(createEl('div', 'gap-title', safeText(gap.title)));
+        card.appendChild(createEl('div', 'gap-detail', safeText(gap.detail)));
+        card.appendChild(createEl('div', 'gap-badge', 'Open'));
+        gapsGrid.appendChild(card);
+      });
+
+      applyNavObserver();
+      attachHeroBadgeHandlers();
+      attachStageHoverHandlers();
+      attachAccordionHandlers();
+      attachPrintHandlers();
+    };
+
+    const init = async () => {
+      try {
+        const res = await fetch('scandic_framework.yaml');
+        if (!res.ok) throw new Error('Unable to load scandic_framework.yaml');
+        const text = await res.text();
+        const data = jsyaml.load(text);
+        render(data || {});
+      } catch (error) {
+        document.getElementById('meta-title').textContent = 'Unable to load framework data';
+        document.getElementById('where-to-win').textContent = String(error);
+      }
+    };
+
+    init();
+  </script>
+</body>
+</html>
